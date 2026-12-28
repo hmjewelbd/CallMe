@@ -39,15 +39,15 @@ jobs:
 
       - name: Install Android 37 SDK & accept licenses
         run: |
+          set +o pipefail
           SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           echo "Using Android SDK at: $SDK_DIR"
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          yes | sdkmanager --licenses || true
           if [ ! -d "$SDK_DIR/platforms/android-37.0" ] && [ ! -d "$SDK_DIR/platforms/android-37" ]; then
             sdkmanager "platforms;android-37.0" || \
               sdkmanager --channel=1 "platforms;android-37.0" || \
               sdkmanager --channel=3 "platforms;android-37.0" || \
-              sdkmanager "platforms;android-37" || \
-              echo "WARNING: Will rely on AGP auto-download for SDK 37"
+              sdkmanager "platforms;android-37" || true
           fi
           if [ ! -d "$SDK_DIR/build-tools/37.0.0" ] && [ ! -d "$SDK_DIR/build-tools/36.0.0" ]; then
             sdkmanager "build-tools;37.0.0" || \
@@ -57,6 +57,9 @@ jobs:
           if [ -d "$SDK_DIR/platforms/android-37.0" ] && [ ! -e "$SDK_DIR/platforms/android-37" ]; then
             ln -s android-37.0 "$SDK_DIR/platforms/android-37"
           fi
+          echo "sdk.dir=$SDK_DIR" > local.properties
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
           ls -la "$SDK_DIR/platforms/" "$SDK_DIR/build-tools/"
 
       - name: Set up Gradle cache
@@ -67,9 +70,10 @@ jobs:
       - name: Prepare debug signing keystore
         run: |
           if [ -f "debug.keystore.base64" ]; then
-            tr -d '\r\n' < debug.keystore.base64 | base64 -d > debug.keystore
-            echo "Decoded debug.keystore from debug.keystore.base64"
-          elif [ ! -f "debug.keystore" ]; then
+            tr -d '\r\n ' < debug.keystore.base64 | base64 -d > debug.keystore || true
+          fi
+          if [ ! -s "debug.keystore" ]; then
+            rm -f debug.keystore
             keytool -genkeypair -v \
               -keystore debug.keystore \
               -storepass android \
@@ -80,13 +84,28 @@ jobs:
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
             echo "Generated fallback debug.keystore"
+          else
+            echo "Decoded debug.keystore successfully"
           fi
+          ls -la debug.keystore
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: |
+          set +e
+          ./gradlew :app:assembleDebug --no-daemon --no-configuration-cache --console=plain 2>&1 | tee gradle_build.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            {
+              echo "### ❌ Build Debug APK Failed (exit $EXIT_CODE)"
+              echo '```text'
+              grep -n -A 12 -E "FAILURE:|What went wrong:|ERROR:|Exception:|Could not " gradle_build.log | head -n 60 || tail -n 60 gradle_build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit "$EXIT_CODE"
+          fi
 
       - name: Rename APK for easy install
         run: |
