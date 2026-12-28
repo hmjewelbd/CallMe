@@ -1,0 +1,59 @@
+<resources>
+    <string name="app_name">আলাপ</string>
+    <string name="nav_favorites">প্রিয়জন</string>
+    <string name="nav_recents">সাম্প্রতিক</string>
+    <string name="nav_dialer">ডায়াল</string>
+    <string name="nav_recordings">রেকর্ডিং</string>
+
+    <string name="action_call">কল</string>
+    <string name="action_message">মেসেজ</string>
+    <string name="action_record">রেকর্ড</string>
+    <string name="action_stop_save">থামিয়ে সেভ</string>
+    <string name="action_save">সংরক্ষণ</string>
+    <string name="action_cancel">বাতিল</string>
+    <string name="action_delete">মুছুন</string>
+    <string name="action_share">শেয়ার</string>
+    <string name="action_rename">নাম বদলান</string>
+    <string name="action_edit">সম্পাদনা</string>
+    <string name="action_close">বন্ধ করুন</string>
+    <string name="action_settings">থিম ও সেটিংস</string>
+    <string name="action_add_contact">নতুন যোগাযোগ</string>
+    <string name="action_sync_contacts">ফোন কন্টাক্ট যুক্ত করুন</string>
+    <string name="action_sync_call_log">কল হিস্ট্রি দেখুন</string>
+    <string name="action_pick_photo">ছবি নির্বাচন করুন</string>
+    <string name="action_search">নাম বা নম্বর খুঁজুন</string>
+
+    <string name="cd_call_button">কল করুন</string>
+    <string name="cd_message_button">মেসেজ পাঠান</string>
+    <string name="cd_record_button">ভয়েজ রেকর্ডিং শুরু বা বন্ধ করুন</string>
+    <string name="cd_backspace">শেষ সংখ্যা মুছুন</string>
+    <string name="cd_theme_settings">থিম ও সেটিংস খুলুন</string>
+    <string name="cd_add_contact">নতুন প্রিয়জন যোগ করুন</string>
+    <string name="cd_favorite_toggle">প্রিয়জন হিসেবে পিন করুন</string>
+    <string name="cd_play_pause">রেকর্ডিং চালান বা থামান</string>
+    <string name="cd_contact_photo">যোগাযোগের ছবি</string>
+    <string name="cd_back">পিছনে যান</string>
+    <string name="cd_more_options">আরও অপশন</string>
+
+    <string name="favorites_greeting">সহজ যোগাযোগ</string>
+    <string name="favorites_empty_title">আপনার প্রিয়জনদের এখানে রাখুন</string>
+    <string name="favorites_empty_subtitle">ছবি ও নম্বর যোগ করুন অথবা ফোনের কন্টাক্ট থেকে নিয়ে আসুন — এক ট্যাপেই কল।</string>
+    <string name="swipe_hint">ডানে সুয়াইপ = কল  •  বামে সুয়াইপ = মেসেজ</string>
+
+    <string name="recents_title">সাম্প্রতিক কল</string>
+    <string name="recents_empty_title">এখনও কোনো কল হিস্ট্রি নেই</string>
+    <string name="recents_empty_subtitle">কল করলে অথবা কল লগ অনুমতি দিলে এখানে দেখা যাবে।</string>
+
+    <string name="recordings_title">ভয়েজ রেকর্ডিং</string>
+    <string name="recordings_empty_title">কোনো রেকর্ডিং সংরক্ষিত নেই</string>
+    <string name="recordings_empty_subtitle">এক ক্লিকেই রেকর্ড করুন। কল কেটে গেলে এটি স্বয়ংক্রিয়ভাবে সেভ হবে।</string>
+    <string name="recordings_format_note">অ্যান্ড্রয়েড বিল্ট-ইন কোডেকের কারণে ফাইলগুলো উচ্চমানের AAC (.m4a) ফরম্যাটে সেভ হয়, যা সব ফোনে সহজেই চলে।</string>
+    <string name="recordings_speaker_hint">কল চলাকালীন লাউডস্পিকার চালু থাকলে সবচেয়ে পরিষ্কার অডিও রেকর্ড হয়।</string>
+
+    <string name="msg_recording_saved">রেকর্ডিং স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়েছে</string>
+    <string name="msg_recording_failed">রেকর্ডিং শুরু করা যায়নি, মাইক্রোফোন অনুমতি যাচাই করুন</string>
+    <string name="msg_contact_saved">যোগাযোগ সফলভাবে সংরক্ষিত হয়েছে</string>
+    <string name="msg_no_sms_app">মেসেজ পাঠানোর অ্যাপ পাওয়া যায়নি</string>
+    <string name="msg_invalid_number">অনুগ্রহ করে সঠিক নম্বর লিখুন</string>
+    <string name="msg_permission_needed">এই সুবিধার জন্য অনুমতি প্রয়োজন</string>
+</resources>
