@@ -1,6 +1,6 @@
 {
-  "name": "আলাপ",
-  "description": "প্রিয়জনের সাথে সহজে যোগাযোগের মিনিমাল ফোন কলিং ও ভয়েজ রেকর্ডিং অ্যাপ",
+  "name": "Kotha",
+  "description": "প্রিয়জনের সাথে সহজে যোগাযোগের মিনিমাল ফোন কলিং ও ভয়েজ রেকর্ডিং অ্যাপ (কথা)",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

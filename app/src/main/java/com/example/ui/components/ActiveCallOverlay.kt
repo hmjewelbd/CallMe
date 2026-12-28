@@ -212,41 +212,34 @@ fun FloatingRecordingPill(
         exit = slideOutVertically { it } + fadeOut(),
         modifier = modifier,
     ) {
-        val pulse = rememberInfiniteTransition(label = "rec_pulse")
-        val dotAlpha by pulse.animateFloat(
-            initialValue = 1f,
-            targetValue = 0.3f,
-            animationSpec = infiniteRepeatable(tween(700), RepeatMode.Reverse),
-            label = "dot_alpha",
-        )
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 6.dp),
+                .padding(horizontal = 20.dp, vertical = 6.dp),
             shape = RoundedCornerShape(50),
-            color = RecordRed,
-            shadowElevation = 6.dp,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            tonalElevation = 4.dp,
+            shadowElevation = 3.dp,
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 16.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+                    .padding(start = 16.dp, end = 8.dp, top = 2.dp, bottom = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
-                            .size(9.dp)
-                            .alpha(dotAlpha)
+                            .size(7.dp)
                             .clip(CircleShape)
-                            .background(Color.White),
+                            .background(RecordRed.copy(alpha = 0.85f)),
                     )
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        text = "ভয়েজ রেকর্ড • ${PhoneActions.formatDuration(recordingState.elapsedMs)}",
+                        text = PhoneActions.formatDuration(recordingState.elapsedMs),
                         style = MaterialTheme.typography.labelLarge,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                 }
                 TextButton(
@@ -256,7 +249,7 @@ fun FloatingRecordingPill(
                     Text(
                         text = stringResource(R.string.action_stop_save),
                         style = MaterialTheme.typography.labelLarge,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.primary,
                     )
                 }
             }

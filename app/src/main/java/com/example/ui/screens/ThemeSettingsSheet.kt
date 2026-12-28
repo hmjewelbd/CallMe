@@ -20,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.rounded.PhoneInTalk
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -27,6 +28,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -61,6 +63,8 @@ private val innovativeFeatureIdeas = listOf(
 @Composable
 fun ThemeSettingsSheet(
     settings: AlapSettings,
+    isDefaultDialer: Boolean,
+    onRequestDefaultDialer: () -> Unit,
     onSelectPalette: (AlapThemePalette) -> Unit,
     onSelectMode: (ThemeMode) -> Unit,
     onToggleAutoSave: (Boolean) -> Unit,
@@ -191,6 +195,58 @@ fun ThemeSettingsSheet(
 
             Spacer(Modifier.height(22.dp))
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Spacer(Modifier.height(14.dp))
+
+            // Default Phone App status & 1-tap toggle
+            Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.PhoneInTalk,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(22.dp),
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Column {
+                            Text("ডিফল্ট ফোন অ্যাপ", style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                text = if (isDefaultDialer) "চালু আছে — কল সরাসরি Kotha (কথা)-তেই হয়"
+                                else "চালু করলে অন্য অ্যাপে যেতে হবে না",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    if (!isDefaultDialer) {
+                        OutlinedButton(
+                            onClick = onRequestDefaultDialer,
+                            shape = RoundedCornerShape(50),
+                            modifier = Modifier.testTag("settings_set_default_dialer_button"),
+                        ) {
+                            Text("সেট করুন")
+                        }
+                    } else {
+                        Icon(
+                            imageVector = Icons.Outlined.Check,
+                            contentDescription = "চালু আছে",
+                            tint = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+            }
+
             Spacer(Modifier.height(14.dp))
 
             SettingsSwitchRow(

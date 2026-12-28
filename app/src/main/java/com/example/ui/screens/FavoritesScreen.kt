@@ -30,6 +30,9 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Contacts
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Emergency
+import androidx.compose.material.icons.rounded.PhoneInTalk
+import androidx.compose.material.icons.rounded.RadioButtonChecked
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.StarOutline
 import androidx.compose.material3.Button
@@ -69,6 +72,7 @@ import com.example.ui.components.ContactAvatar
 import com.example.ui.components.SwipeCallMessageRow
 import com.example.ui.theme.CallGreen
 import com.example.ui.theme.MissedRed
+import com.example.ui.theme.RecordRed
 
 @Composable
 fun FavoritesScreen(
@@ -77,6 +81,8 @@ fun FavoritesScreen(
     selectedGroup: ContactGroup,
     settings: AlapSettings,
     hasContactsPermission: Boolean,
+    isRecording: Boolean,
+    isDefaultDialer: Boolean,
     onSearchChange: (String) -> Unit,
     onGroupSelect: (ContactGroup) -> Unit,
     onCall: (ContactEntity) -> Unit,
@@ -85,6 +91,8 @@ fun FavoritesScreen(
     onAddContact: () -> Unit,
     onEditContact: (ContactEntity) -> Unit,
     onToggleFavorite: (ContactEntity) -> Unit,
+    onToggleRecord: () -> Unit,
+    onRequestDefaultDialer: () -> Unit,
     onSyncContacts: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
@@ -145,6 +153,19 @@ fun FavoritesScreen(
                         )
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        // Single quiet pre-call record toggle button
+                        IconButton(
+                            onClick = onToggleRecord,
+                            modifier = Modifier.testTag("favorites_quiet_record_button"),
+                        ) {
+                            Icon(
+                                imageVector = if (isRecording) Icons.Rounded.RadioButtonChecked
+                                else Icons.Rounded.RadioButtonUnchecked,
+                                contentDescription = stringResource(R.string.cd_record_button),
+                                tint = if (isRecording) RecordRed
+                                else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                         IconButton(
                             onClick = {
                                 showSearch = !showSearch
@@ -198,6 +219,55 @@ fun FavoritesScreen(
                             .padding(top = 12.dp)
                             .testTag("favorites_search_input"),
                     )
+                }
+            }
+        }
+
+        // One-tap prompt to make Kotha the default Phone app so calls stay inside the app
+        if (!isDefaultDialer) {
+            item {
+                Surface(
+                    onClick = onRequestDefaultDialer,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp)
+                        .testTag("set_default_dialer_banner"),
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.PhoneInTalk,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimary,
+                                modifier = Modifier.size(19.dp),
+                            )
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "সরাসরি এই অ্যাপেই কল চালান",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Text(
+                                text = "ট্যাপ করে Kotha (কথা)-কে ডিফল্ট ফোন অ্যাপ করুন",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                            )
+                        }
+                    }
                 }
             }
         }

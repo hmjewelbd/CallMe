@@ -24,9 +24,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Backspace
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.ChatBubbleOutline
-import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.PersonAdd
-import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.RadioButtonChecked
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
@@ -286,7 +286,7 @@ fun DialerScreen(
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // One-click Record shortcut
+            // Single quiet Record toggle (tap before calling to keep recording seamlessly into the call)
             FilledIconButton(
                 onClick = onToggleRecord,
                 modifier = Modifier
@@ -300,7 +300,8 @@ fun DialerScreen(
                 ),
             ) {
                 Icon(
-                    imageVector = if (recordingState.isRecording) Icons.Rounded.Stop else Icons.Rounded.Mic,
+                    imageVector = if (recordingState.isRecording) Icons.Rounded.RadioButtonChecked
+                    else Icons.Rounded.RadioButtonUnchecked,
                     contentDescription = stringResource(R.string.cd_record_button),
                     modifier = Modifier.size(24.dp),
                 )

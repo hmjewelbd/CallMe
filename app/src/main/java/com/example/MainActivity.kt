@@ -73,6 +73,7 @@ import com.example.ui.screens.RecentsScreen
 import com.example.ui.screens.RecordingsScreen
 import com.example.ui.screens.ThemeSettingsSheet
 import com.example.ui.theme.AlapTheme
+import com.example.util.DefaultDialerHelper
 import com.example.util.PhoneActions
 
 class MainActivity : ComponentActivity() {
@@ -100,7 +101,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleIncomingDialIntent(intent: Intent?) {
-        if (intent?.action == Intent.ACTION_DIAL) {
+        if (intent?.action == Intent.ACTION_DIAL || intent?.action == Intent.ACTION_VIEW) {
             val telNumber = intent.data?.schemeSpecificPart?.trim().orEmpty()
             if (telNumber.isNotEmpty()) {
                 viewModel.setDialNumber(telNumber)
@@ -152,7 +153,23 @@ private fun AlapRootApp(viewModel: AlapViewModel) {
     var hasCallLogPermission by remember {
         mutableStateOf(PhoneActions.hasPermission(context, Manifest.permission.READ_CALL_LOG))
     }
+    var isDefaultDialer by remember {
+        mutableStateOf(DefaultDialerHelper.isDefaultDialer(context))
+    }
     var pendingRecordAction by remember { mutableStateOf<Pair<String?, String?>?>(null) }
+
+    val defaultDialerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult(),
+    ) {
+        isDefaultDialer = DefaultDialerHelper.isDefaultDialer(context)
+    }
+
+    fun requestDefaultDialer() {
+        val intent = DefaultDialerHelper.createRequestIntent(context)
+        if (intent != null) {
+            runCatching { defaultDialerLauncher.launch(intent) }
+        }
+    }
 
     val contactsPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
@@ -351,6 +368,8 @@ private fun AlapRootApp(viewModel: AlapViewModel) {
                                     selectedGroup = selectedGroup,
                                     settings = settings,
                                     hasContactsPermission = hasContactsPermission,
+                                    isRecording = recordingState.isRecording,
+                                    isDefaultDialer = isDefaultDialer,
                                     onSearchChange = viewModel::setSearchQuery,
                                     onGroupSelect = viewModel::setSelectedGroup,
                                     onCall = { c ->
@@ -368,6 +387,8 @@ private fun AlapRootApp(viewModel: AlapViewModel) {
                                     onAddContact = { viewModel.openAddContact() },
                                     onEditContact = viewModel::openEditContact,
                                     onToggleFavorite = viewModel::toggleFavorite,
+                                    onToggleRecord = { requestRecording() },
+                                    onRequestDefaultDialer = { requestDefaultDialer() },
                                     onSyncContacts = {
                                         if (hasContactsPermission) {
                                             viewModel.syncDeviceContactsAndNotify()
@@ -445,7 +466,7 @@ private fun AlapRootApp(viewModel: AlapViewModel) {
                                 .fillMaxWidth(),
                         ) {
                             FloatingCallCompanionBar(
-                                activeCall = activeCall,
+                                activeCall = if (isDefaultDialer) null else activeCall,
                                 recordingState = recordingState,
                                 onToggleRecord = {
                                     requestRecording(activeCall?.name, activeCall?.phoneNumber)
@@ -455,7 +476,7 @@ private fun AlapRootApp(viewModel: AlapViewModel) {
                             )
                             FloatingRecordingPill(
                                 recordingState = recordingState,
-                                show = activeCall == null && activeTab != AppTab.RECORDINGS,
+                                show = (isDefaultDialer || activeCall == null) && activeTab != AppTab.RECORDINGS,
                                 onStopAndSave = { viewModel.stopAndSaveRecording(autoSavedOnCallEnd = false) },
                             )
                         }
@@ -487,6 +508,8 @@ private fun AlapRootApp(viewModel: AlapViewModel) {
     if (showSettings) {
         ThemeSettingsSheet(
             settings = settings,
+            isDefaultDialer = isDefaultDialer,
+            onRequestDefaultDialer = { requestDefaultDialer() },
             onSelectPalette = viewModel::setThemePalette,
             onSelectMode = viewModel::setThemeMode,
             onToggleAutoSave = viewModel::setAutoSaveOnCallEnd,

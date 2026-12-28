@@ -72,13 +72,13 @@ jobs:
       - name: Rename APK for easy install
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/Alap-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Kotha-debug.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Alap-APK
-          path: dist/Alap-debug.apk
+          name: Kotha-APK
+          path: dist/Kotha-debug.apk
           retention-days: 30
 
       - name: Publish latest APK to GitHub Releases
@@ -86,9 +86,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-apk
-          name: "আলাপ — সর্বশেষ APK"
-          body: "স্বয়ংক্রিয়ভাবে তৈরি সর্বশেষ **আলাপ** Android APK ফাইল। নিচের `Alap-debug.apk` ফাইলটি ডাউনলোড করে ফোনে ইনস্টল করুন।"
-          files: dist/Alap-debug.apk
+          name: "Kotha (কথা) — সর্বশেষ APK"
+          body: "স্বয়ংক্রিয়ভাবে তৈরি সর্বশেষ **Kotha (কথা)** Android APK ফাইল। নিচের `Kotha-debug.apk` ফাইলটি ডাউনলোড করে ফোনে ইনস্টল করুন।"
+          files: dist/Kotha-debug.apk
           prerelease: false
           make_latest: "true"
         env:
